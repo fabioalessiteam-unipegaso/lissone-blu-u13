@@ -200,13 +200,24 @@
   },
   {
    "g": 7,
+   "n": 11989,
+   "a": "LISSONE BIANCA",
+   "b": "MB501",
+   "d": "2026-11-29",
+   "t": "11:45",
+   "pa": 36,
+   "pb": 52,
+   "v": "CASA"
+  },
+  {
+   "g": 7,
    "n": 11990,
    "a": "EUREKA MONZA",
    "b": "SANFRU MONZA",
-   "d": "2026-11-28",
+   "d": "2026-11-29",
    "t": "15:00",
-   "pa": null,
-   "pb": null,
+   "pa": 46,
+   "pb": 66,
    "v": "Scuola Walter Bonatti · Via Baioni, Monza"
   },
   {
@@ -214,22 +225,11 @@
    "n": 11991,
    "a": "GERARDIANA MONZA",
    "b": "LISSONE BLU",
-   "d": "2026-11-28",
-   "t": "18:00",
-   "pa": null,
-   "pb": null,
-   "v": "Palestra NEI · Via Enrico Da Monza 7, Monza"
-  },
-  {
-   "g": 7,
-   "n": 11989,
-   "a": "LISSONE BIANCA",
-   "b": "MB501",
    "d": "2026-11-29",
-   "t": "11:45",
-   "pa": null,
-   "pb": null,
-   "v": "CASA"
+   "t": "18:00",
+   "pa": 51,
+   "pb": 32,
+   "v": "Palestra NEI · Via Enrico Da Monza 7, Monza"
   },
   {
    "g": 8,
@@ -331,5 +331,5 @@
    "v": "CASA"
   }
  ],
- "aggiornato": "28 novembre 2026, 19:33"
+ "aggiornato": "1 dicembre 2026, 00:45"
 }
