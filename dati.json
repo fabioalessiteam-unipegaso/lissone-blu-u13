@@ -244,6 +244,17 @@
   },
   {
    "g": 8,
+   "n": 11992,
+   "a": "LISSONE BLU",
+   "b": "SANFRU MONZA",
+   "d": "2026-12-05",
+   "t": "10:30",
+   "pa": null,
+   "pb": null,
+   "v": "CASA"
+  },
+  {
+   "g": 8,
    "n": 11994,
    "a": "EUREKA MONZA",
    "b": "LISSONE BIANCA",
@@ -252,17 +263,6 @@
    "pa": null,
    "pb": null,
    "v": "Scuola Walter Bonatti · Via Baioni, Monza"
-  },
-  {
-   "g": 8,
-   "n": 11992,
-   "a": "LISSONE BLU",
-   "b": "SANFRU MONZA",
-   "d": "2026-12-06",
-   "t": "15:00",
-   "pa": null,
-   "pb": null,
-   "v": "CASA"
   },
   {
    "g": 9,
@@ -331,5 +331,5 @@
    "v": "CASA"
   }
  ],
- "aggiornato": "1 dicembre 2026, 00:45"
+ "aggiornato": "4 dicembre 2026, 11:27"
 }
