@@ -233,17 +233,6 @@
   },
   {
    "g": 8,
-   "n": 11993,
-   "a": "MB501",
-   "b": "GERARDIANA MONZA",
-   "d": "2026-12-04",
-   "t": "18:15",
-   "pa": null,
-   "pb": null,
-   "v": "Palestra scuola Tognini · Via Rimembranze snc, Vedano al Lambro"
-  },
-  {
-   "g": 8,
    "n": 11992,
    "a": "LISSONE BLU",
    "b": "SANFRU MONZA",
@@ -252,6 +241,17 @@
    "pa": null,
    "pb": null,
    "v": "CASA"
+  },
+  {
+   "g": 8,
+   "n": 11993,
+   "a": "MB501",
+   "b": "GERARDIANA MONZA",
+   "d": "2026-12-06",
+   "t": "18:15",
+   "pa": 53,
+   "pb": 64,
+   "v": "Palestra scuola Tognini · Via Rimembranze snc, Vedano al Lambro"
   },
   {
    "g": 8,
@@ -331,5 +331,5 @@
    "v": "CASA"
   }
  ],
- "aggiornato": "5 dicembre 2026, 19:59"
+ "aggiornato": "6 dicembre 2026, 19:56"
 }
