@@ -236,10 +236,10 @@
    "n": 11992,
    "a": "LISSONE BLU",
    "b": "SANFRU MONZA",
-   "d": "2026-12-05",
+   "d": "2026-12-06",
    "t": "10:30",
-   "pa": null,
-   "pb": null,
+   "pa": 60,
+   "pb": 46,
    "v": "CASA"
   },
   {
@@ -331,5 +331,5 @@
    "v": "CASA"
   }
  ],
- "aggiornato": "6 dicembre 2026, 19:56"
+ "aggiornato": "10 dicembre 2026, 02:09"
 }
