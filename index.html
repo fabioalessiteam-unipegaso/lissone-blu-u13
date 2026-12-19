@@ -276,6 +276,12 @@ table.cl { width:100%; border-collapse:collapse; font-size:14.5px; }
 .diffp { color:var(--win); font-weight:600; }
 .diffn { color:var(--loss); font-weight:600; }
 .legend { margin:12px 2px 0; font-size:13px; color:var(--muted); line-height:1.7; }
+.trofeo { display:flex; align-items:center; gap:14px; margin-top:18px; padding:14px 18px; border-radius:var(--radius-md); background:linear-gradient(135deg, rgba(201,201,214,.14), rgba(201,201,214,.03)); border:1px solid rgba(201,201,214,.4); animation:trofeo-glow 2.4s ease-in-out infinite; }
+.trofeo-medal { font-size:38px; line-height:1; flex:none; display:inline-block; animation:trofeo-bounce 1.6s ease-in-out infinite; }
+.trofeo b { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--ink); }
+.trofeo p { margin:2px 0 0; font-size:13.5px; color:var(--muted); }
+@keyframes trofeo-bounce { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-7px) rotate(8deg)} }
+@keyframes trofeo-glow { 0%,100%{box-shadow:0 0 0 1px rgba(201,201,214,.15)} 50%{box-shadow:0 0 20px rgba(201,201,214,.3)} }
 .nextphase { margin-top:18px; padding:14px 16px; background:var(--surface); border:1px solid var(--line2); border-radius:var(--radius-md); }
 .nextphase h3 { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; margin-bottom:6px; color:var(--ink); }
 .nextphase p:not(.legend) { font-size:14px; line-height:1.5; }
@@ -342,7 +348,7 @@ html.js .view[hidden] { display:none; }
       </div>
     </div>
   </header>
-  <p class="upd" id="upd">Ultimo aggiornamento: 15 dicembre 2026, 09:04</p>
+  <p class="upd" id="upd">Ultimo aggiornamento: 19 dicembre 2026, 20:51</p>
 
   <nav class="tabs" aria-label="Sezioni">
     <a href="#calendario" id="t-cal" aria-current="true">Calendario Blu</a>
@@ -639,6 +645,14 @@ html.js .view[hidden] { display:none; }
       </table>
     </div>
     <p class="legend"><b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti · <b>+/-</b> differenza tra punti fatti e subiti · <b>Quoz.</b> quoziente canestri, PF/PS (su schermi larghi; è uno dei criteri usati per il tabellone playoff). Una vittoria vale <b>2 punti</b>, una sconfitta 0. A parità di punti l’ordine è quello della FIP.</p>
+
+    <div class="trofeo" id="trofeoBanner">
+      <span class="trofeo-medal" aria-hidden="true">🥈</span>
+      <div>
+        <b>Secondo posto in classifica!</b>
+        <p>Lissone Blu chiude il girone di andata/ritorno al 2° posto. Avanti così!</p>
+      </div>
+    </div>
 
     <div class="nextphase" id="nextPhase">
       <h3>Prossima fase</h3>
@@ -1368,7 +1382,7 @@ html.js .view[hidden] { display:none; }
       
       <div class="foot" style="margin-top:2px"><span>Gara 11999</span></div>
     </div></article></div></div></div>
-    <p class="src" id="src">Fonte: FIP · Under 13 Maschile Regionale, Qualificazione · aggiornato al 15 dicembre 2026, 09:04</p>
+    <p class="src" id="src">Fonte: FIP · Under 13 Maschile Regionale, Qualificazione · aggiornato al 19 dicembre 2026, 20:51</p>
   </section>
 
   <section class="view" id="allenamenti">
@@ -1721,7 +1735,7 @@ const GARE = [
  }
 ];
 const GIORNATA_DATA = {"1": "2026-10-18", "2": "2026-10-25", "3": "2026-11-01", "4": "2026-11-08", "5": "2026-11-15", "6": "2026-11-22", "7": "2026-11-29", "8": "2026-12-06", "9": "2026-12-13", "10": "2026-12-20"};
-const AGGIORNATO = "15 dicembre 2026, 09:04";
+const AGGIORNATO = "19 dicembre 2026, 20:51";
 /* Loghi (facoltativo): cartella "loghi" accanto a index.html, es. 'LISSONE BLU': 'loghi/lissone-blu.png' */
 const LOGHI = {
   'LISSONE BLU': 'loghi/lissone-blu.png',
@@ -1995,6 +2009,21 @@ rows.forEach((t,i)=>{
   document.getElementById('nextPhaseZona').innerHTML=
     `Al momento siamo <b>${posBlu}°</b> in classifica: se la qualificazione finisse oggi saremmo in zona ${zonaHtml} (1°-3° posto Silver, 4°-6° Bronze). Aggiornato da solo a ogni giornata.`;
   document.getElementById('nextPhase').hidden=false;
+})();
+
+/* ---------- Trofeo 2° posto: visibile per una settimana dalla fine del girone ----------
+   Il pre-rendering statico toglie l'attributo "hidden" da tutti gli elementi (per i
+   crawler): qui va sempre assegnato esplicitamente .hidden, sia true che false, mai
+   lasciato al valore di partenza. */
+(function(){
+  const posBlu=rows.findIndex(t=>t.n==='LISSONE BLU')+1;
+  const ultimaGiornata=Math.max(...GARE.map(g=>g.g));
+  const completa=GARE.every(g=>g.g!==ultimaGiornata||(g.pa!==null&&g.pb!==null));
+  const giocate=GARE.filter(g=>g.pa!==null&&g.pb!==null).map(g=>g.d).sort();
+  const ultima=giocate.length?when({d:giocate[giocate.length-1]}):null;
+  const giorni=ultima?(today-ultima)/864e5:-1;
+  const mostra=posBlu===2&&completa&&giorni>=0&&giorni<7;
+  document.getElementById('trofeoBanner').hidden=!mostra;
 })();
 
 /* ---------- Risultati e gare del girone, giornata per giornata ---------- */
