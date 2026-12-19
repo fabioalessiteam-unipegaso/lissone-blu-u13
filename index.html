@@ -279,7 +279,9 @@ table.cl { width:100%; border-collapse:collapse; font-size:14.5px; }
 .trofeo-overlay { position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(5,13,30,.86); backdrop-filter:blur(3px); opacity:1; transition:opacity .5s ease; cursor:pointer; }
 .trofeo-overlay[hidden] { display:none; }
 .trofeo-overlay.fade { opacity:0; }
-.trofeo-card { background:var(--surface); border:1px solid rgba(201,201,214,.4); border-radius:var(--radius-lg); padding:34px 30px; max-width:340px; text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.55); animation:trofeo-glow 2.4s ease-in-out infinite; cursor:default; }
+.trofeo-card { position:relative; background:var(--surface); border:1px solid rgba(201,201,214,.4); border-radius:var(--radius-lg); padding:34px 30px; max-width:340px; text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.55); animation:trofeo-glow 2.4s ease-in-out infinite; cursor:default; }
+.trofeo-close { position:absolute; top:10px; right:10px; width:30px; height:30px; border:none; border-radius:50%; background:rgba(255,255,255,.08); color:var(--muted); font-size:16px; line-height:1; cursor:pointer; }
+.trofeo-close:hover { background:rgba(255,255,255,.18); color:var(--ink); }
 .trofeo-medal-big { font-size:72px; line-height:1; display:block; margin-bottom:14px; animation:trofeo-bounce 1.6s ease-in-out infinite; }
 .trofeo-card b { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:23px; color:var(--ink); margin-bottom:8px; }
 .trofeo-card p { margin:0; font-size:14px; color:var(--muted); line-height:1.5; }
@@ -343,6 +345,7 @@ html.js .view[hidden] { display:none; }
 <body>
 <div class="trofeo-overlay" id="trofeoOverlay">
   <div class="trofeo-card">
+    <button type="button" class="trofeo-close" id="trofeoClose" aria-label="Chiudi">✕</button>
     <span class="trofeo-medal-big" aria-hidden="true">🥈</span>
     <b>Secondo posto in classifica!</b>
     <p>Lissone Blu chiude il girone di andata/ritorno al 2° posto. Avanti così!</p>
@@ -2028,8 +2031,10 @@ rows.forEach((t,i)=>{
   const overlay=document.getElementById('trofeoOverlay');
   overlay.hidden=!mostra;
   if(mostra){
-    const chiudi=()=>{overlay.classList.add('fade');setTimeout(()=>{overlay.hidden=true},500)};
+    let chiuso=false;
+    const chiudi=()=>{if(chiuso)return;chiuso=true;overlay.classList.add('fade');setTimeout(()=>{overlay.hidden=true},500)};
     overlay.addEventListener('click',chiudi);
+    document.getElementById('trofeoClose').addEventListener('click',e=>{e.stopPropagation();chiudi()});
     setTimeout(chiudi,4500); // sparisce da sola dopo qualche secondo
   }
 })();
