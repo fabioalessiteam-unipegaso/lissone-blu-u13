@@ -279,6 +279,7 @@ table.cl { width:100%; border-collapse:collapse; font-size:14.5px; }
 .diffn { color:var(--loss); font-weight:600; }
 .legend { margin:12px 2px 0; font-size:13px; color:var(--muted); line-height:1.7; }
 .trofeo-overlay { position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(5,13,30,.86); backdrop-filter:blur(3px); opacity:1; transition:opacity .5s ease; cursor:pointer; }
+.trofeo-overlay[hidden] { display:none; }
 .trofeo-overlay.fade { opacity:0; }
 .trofeo-card { background:var(--surface); border:1px solid rgba(201,201,214,.4); border-radius:var(--radius-lg); padding:34px 30px; max-width:340px; text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.55); animation:trofeo-glow 2.4s ease-in-out infinite; cursor:default; }
 .trofeo-medal-big { font-size:72px; line-height:1; display:block; margin-bottom:14px; animation:trofeo-bounce 1.6s ease-in-out infinite; }
