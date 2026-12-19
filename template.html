@@ -278,12 +278,14 @@ table.cl { width:100%; border-collapse:collapse; font-size:14.5px; }
 .diffp { color:var(--win); font-weight:600; }
 .diffn { color:var(--loss); font-weight:600; }
 .legend { margin:12px 2px 0; font-size:13px; color:var(--muted); line-height:1.7; }
-.trofeo { display:flex; align-items:center; gap:14px; margin-top:18px; padding:14px 18px; border-radius:var(--radius-md); background:linear-gradient(135deg, rgba(201,201,214,.14), rgba(201,201,214,.03)); border:1px solid rgba(201,201,214,.4); animation:trofeo-glow 2.4s ease-in-out infinite; }
-.trofeo-medal { font-size:38px; line-height:1; flex:none; display:inline-block; animation:trofeo-bounce 1.6s ease-in-out infinite; }
-.trofeo b { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; color:var(--ink); }
-.trofeo p { margin:2px 0 0; font-size:13.5px; color:var(--muted); }
-@keyframes trofeo-bounce { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-7px) rotate(8deg)} }
-@keyframes trofeo-glow { 0%,100%{box-shadow:0 0 0 1px rgba(201,201,214,.15)} 50%{box-shadow:0 0 20px rgba(201,201,214,.3)} }
+.trofeo-overlay { position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(5,13,30,.86); backdrop-filter:blur(3px); opacity:1; transition:opacity .5s ease; cursor:pointer; }
+.trofeo-overlay.fade { opacity:0; }
+.trofeo-card { background:var(--surface); border:1px solid rgba(201,201,214,.4); border-radius:var(--radius-lg); padding:34px 30px; max-width:340px; text-align:center; box-shadow:0 20px 70px rgba(0,0,0,.55); animation:trofeo-glow 2.4s ease-in-out infinite; cursor:default; }
+.trofeo-medal-big { font-size:72px; line-height:1; display:block; margin-bottom:14px; animation:trofeo-bounce 1.6s ease-in-out infinite; }
+.trofeo-card b { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:23px; color:var(--ink); margin-bottom:8px; }
+.trofeo-card p { margin:0; font-size:14px; color:var(--muted); line-height:1.5; }
+@keyframes trofeo-bounce { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-9px) rotate(8deg)} }
+@keyframes trofeo-glow { 0%,100%{box-shadow:0 0 0 1px rgba(201,201,214,.15)} 50%{box-shadow:0 0 26px rgba(201,201,214,.35)} }
 .nextphase { margin-top:18px; padding:14px 16px; background:var(--surface); border:1px solid var(--line2); border-radius:var(--radius-md); }
 .nextphase h3 { font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; margin-bottom:6px; color:var(--ink); }
 .nextphase p:not(.legend) { font-size:14px; line-height:1.5; }
@@ -340,6 +342,13 @@ html.js .view[hidden] { display:none; }
 <script data-goatcounter="https://lissone.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+<div class="trofeo-overlay" id="trofeoOverlay" hidden>
+  <div class="trofeo-card">
+    <span class="trofeo-medal-big" aria-hidden="true">🥈</span>
+    <b>Secondo posto in classifica!</b>
+    <p>Lissone Blu chiude il girone di andata/ritorno al 2° posto. Avanti così!</p>
+  </div>
+</div>
 <main class="wrap">
   <header class="hero">
     <div class="hero-inner">
@@ -383,14 +392,6 @@ html.js .view[hidden] { display:none; }
       </table>
     </div>
     <p class="legend"><b>G</b> partite giocate · <b>V</b> vinte · <b>P</b> perse · <b>PF</b> punti fatti · <b>PS</b> punti subiti · <b>+/-</b> differenza tra punti fatti e subiti · <b>Quoz.</b> quoziente canestri, PF/PS (su schermi larghi; è uno dei criteri usati per il tabellone playoff). Una vittoria vale <b>2 punti</b>, una sconfitta 0. A parità di punti l’ordine è quello della FIP.</p>
-
-    <div class="trofeo" id="trofeoBanner" hidden>
-      <span class="trofeo-medal" aria-hidden="true">🥈</span>
-      <div>
-        <b>Secondo posto in classifica!</b>
-        <p>Lissone Blu chiude il girone di andata/ritorno al 2° posto. Avanti così!</p>
-      </div>
-    </div>
 
     <div class="nextphase" id="nextPhase" hidden>
       <h3>Prossima fase</h3>
@@ -710,7 +711,13 @@ rows.forEach((t,i)=>{
   const ultima=giocate.length?when({d:giocate[giocate.length-1]}):null;
   const giorni=ultima?(today-ultima)/864e5:-1;
   const mostra=posBlu===2&&completa&&giorni>=0&&giorni<7;
-  document.getElementById('trofeoBanner').hidden=!mostra;
+  const overlay=document.getElementById('trofeoOverlay');
+  overlay.hidden=!mostra;
+  if(mostra){
+    const chiudi=()=>{overlay.classList.add('fade');setTimeout(()=>{overlay.hidden=true},500)};
+    overlay.addEventListener('click',chiudi);
+    setTimeout(chiudi,4500); // sparisce da sola dopo qualche secondo
+  }
 })();
 
 /* ---------- Risultati e gare del girone, giornata per giornata ---------- */
