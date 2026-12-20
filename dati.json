@@ -258,10 +258,10 @@
    "n": 11994,
    "a": "EUREKA MONZA",
    "b": "LISSONE BIANCA",
-   "d": "2026-12-18",
+   "d": "2026-12-06",
    "t": "18:30",
-   "pa": null,
-   "pb": null,
+   "pa": 35,
+   "pb": 72,
    "v": "Scuola Walter Bonatti · Via Baioni, Monza"
   },
   {
@@ -299,28 +299,6 @@
   },
   {
    "g": 10,
-   "n": 12000,
-   "a": "EUREKA MONZA",
-   "b": "GERARDIANA MONZA",
-   "d": "2026-12-19",
-   "t": "15:00",
-   "pa": null,
-   "pb": null,
-   "v": "Scuola Walter Bonatti · Via Baioni, Monza"
-  },
-  {
-   "g": 10,
-   "n": 11998,
-   "a": "MB501",
-   "b": "LISSONE BLU",
-   "d": "2026-12-19",
-   "t": "16:00",
-   "pa": null,
-   "pb": null,
-   "v": "Palestra Scuola Media · Via Baracca 15, Sovico"
-  },
-  {
-   "g": 10,
    "n": 11999,
    "a": "LISSONE BIANCA",
    "b": "SANFRU MONZA",
@@ -329,7 +307,29 @@
    "pa": null,
    "pb": null,
    "v": "CASA"
+  },
+  {
+   "g": 10,
+   "n": 12000,
+   "a": "EUREKA MONZA",
+   "b": "GERARDIANA MONZA",
+   "d": "2026-12-20",
+   "t": "15:00",
+   "pa": 32,
+   "pb": 100,
+   "v": "Scuola Walter Bonatti · Via Baioni, Monza"
+  },
+  {
+   "g": 10,
+   "n": 11998,
+   "a": "MB501",
+   "b": "LISSONE BLU",
+   "d": "2026-12-20",
+   "t": "16:00",
+   "pa": 66,
+   "pb": 49,
+   "v": "Palestra Scuola Media · Via Baracca 15, Sovico"
   }
  ],
- "aggiornato": "19 dicembre 2026, 20:54"
+ "aggiornato": "20 dicembre 2026, 16:53"
 }
