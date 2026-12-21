@@ -101,17 +101,6 @@
   },
   {
    "g": 4,
-   "n": 11981,
-   "a": "EUREKA MONZA",
-   "b": "LISSONE BLU",
-   "d": "2026-11-07",
-   "t": "15:00",
-   "pa": 30,
-   "pb": 95,
-   "v": "Scuola Walter Bonatti · Via Baioni, Monza"
-  },
-  {
-   "g": 4,
    "n": 11980,
    "a": "MB501",
    "b": "SANFRU MONZA",
@@ -120,6 +109,17 @@
    "pa": 73,
    "pb": 55,
    "v": "Palestra scuola Tognini · Via Rimembranze snc, Vedano al Lambro"
+  },
+  {
+   "g": 4,
+   "n": 11981,
+   "a": "EUREKA MONZA",
+   "b": "LISSONE BLU",
+   "d": "2026-11-08",
+   "t": "15:00",
+   "pa": 30,
+   "pb": 95,
+   "v": "Scuola Walter Bonatti · Via Baioni, Monza"
   },
   {
    "g": 4,
@@ -304,8 +304,8 @@
    "b": "SANFRU MONZA",
    "d": "2026-12-20",
    "t": "11:00",
-   "pa": null,
-   "pb": null,
+   "pa": 49,
+   "pb": 25,
    "v": "CASA"
   },
   {
@@ -331,5 +331,5 @@
    "v": "Palestra Scuola Media · Via Baracca 15, Sovico"
   }
  ],
- "aggiornato": "20 dicembre 2026, 16:53"
+ "aggiornato": "21 dicembre 2026, 20:59"
 }
